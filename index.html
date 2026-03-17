@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammatica Cup - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .option-btn:disabled { cursor: not-allowed; opacity: 0.7; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="bg-emerald-600 text-white p-6 shadow-lg">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <div>
+                    <h1 class="text-2xl font-bold uppercase tracking-tight">Grammatica Cup</h1>
+                    <p class="text-emerald-100 text-sm">Dashboard Betrekkelijk Voornaamwoord</p>
+                </div>
+            </div>
+            <nav class="flex gap-2">
+                <button onclick="showTab('home')" id="btn-home" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition bg-white text-emerald-600">
+                    Tactiekbord
+                </button>
+                <button onclick="showTab('quiz')" id="btn-quiz" class="nav-btn px-4 py-2 rounded-full text-sm font-semibold transition hover:bg-emerald-500">
+                    Het Wedstrijdveld
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6 mt-4">
+        
+        <!-- HOME TAB -->
+        <div id="home" class="tab-content active space-y-8">
+            <!-- Intro Card -->
+            <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row gap-6 items-center">
+                <div class="bg-emerald-100 p-4 rounded-full text-emerald-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold mb-2">Wat is een betrekkelijk voornaamwoord?</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Zie het als een <strong>verbindingsspeler</strong>. Het verbindt twee zinnen en verwijst naar een 'antecedent' (het woord dat al eerder is genoemd). Net zoals een rugnummer naar een speler verwijst, verwijst dit woord naar een zelfstandig naamwoord!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Grid of Categories -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Die & Dat -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 transition hover:shadow-md">
+                    <div class="bg-blue-500 p-4 text-white flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <h3 class="font-bold">De Basis: Die & Dat</h3>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-sm text-slate-500 mb-4">De meest gebruikte spelers in het veld.</p>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex gap-2"><strong>Die:</strong> Verwijst naar 'de'-woorden en alle meervouden.</li>
+                            <li class="flex gap-2"><strong>Dat:</strong> Verwijst naar 'het'-woorden (enkelvoud).</li>
+                        </ul>
+                        <div class="mt-4 p-3 bg-slate-50 rounded-lg border-l-4 border-blue-500 italic text-sm text-slate-700">
+                            "De spits die scoorde... / Het stadion dat vol zat..."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wat -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 transition hover:shadow-md">
+                    <div class="bg-yellow-500 p-4 text-white flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        <h3 class="font-bold">De Spelmaker: Wat</h3>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-sm text-slate-500 mb-4">Verwijst naar vage of grote gehelen.</p>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex gap-2"><strong>Hele zin:</strong> Verwijzing naar een volledige actie.</li>
+                            <li class="flex gap-2"><strong>Onbepaald:</strong> Na woorden als 'iets', 'niets', 'alles'.</li>
+                            <li class="flex gap-2"><strong>Overtreffend:</strong> Bij 'het beste', 'het leukste'.</li>
+                        </ul>
+                        <div class="mt-4 p-3 bg-slate-50 rounded-lg border-l-4 border-yellow-500 italic text-sm text-slate-700">
+                            "Hij won de wedstrijd, wat niemand had verwacht."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wie -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 transition hover:shadow-md">
+                    <div class="bg-red-500 p-4 text-white flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <h3 class="font-bold">De Coach: Wie</h3>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-sm text-slate-500 mb-4">Altijd gericht op de persoon.</p>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex gap-2"><strong>Personen:</strong> Met voorzetsel (aan wie, met wie).</li>
+                            <li class="flex gap-2"><strong>Ingesloten:</strong> Betekent 'degene die' aan het begin.</li>
+                        </ul>
+                        <div class="mt-4 p-3 bg-slate-50 rounded-lg border-l-4 border-red-500 italic text-sm text-slate-700">
+                            "Wie het snelst loopt, wint de gouden plak."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formeel -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 transition hover:shadow-md">
+                    <div class="bg-purple-600 p-4 text-white flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        <h3 class="font-bold">De Veteranen: Formeel</h3>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-sm text-slate-500 mb-4">Zie je minder vaak op het moderne veld.</p>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex gap-2"><strong>Welke:</strong> Formele versie van 'die'.</li>
+                            <li class="flex gap-2"><strong>Hetgeen:</strong> Formele versie van 'wat'.</li>
+                        </ul>
+                        <div class="mt-4 p-3 bg-slate-50 rounded-lg border-l-4 border-purple-600 italic text-sm text-slate-700">
+                            "De vereniging, welke vorig jaar kampioen werd..."
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checklist -->
+            <section class="bg-slate-900 text-white rounded-2xl p-8 relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                        De Definitieve Checklist
+                    </h2>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 bg-slate-800 p-3 rounded-xl"><div class="h-2 w-2 rounded-full bg-emerald-400"></div><span class="text-sm">Zoek het antecedent</span></div>
+                        <div class="flex items-center gap-3 bg-slate-800 p-3 rounded-xl"><div class="h-2 w-2 rounded-full bg-emerald-400"></div><span class="text-sm">De-woord of meervoud? Gebruik 'die'.</span></div>
+                        <div class="flex items-center gap-3 bg-slate-800 p-3 rounded-xl"><div class="h-2 w-2 rounded-full bg-emerald-400"></div><span class="text-sm">Het-woord enkelvoud? Gebruik 'dat'.</span></div>
+                        <div class="flex items-center gap-3 bg-slate-800 p-3 rounded-xl"><div class="h-2 w-2 rounded-full bg-emerald-400"></div><span class="text-sm">Hele zin of vage termen? Gebruik 'wat'.</span></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- QUIZ TAB -->
+        <div id="quiz" class="tab-content max-w-2xl mx-auto">
+            <div id="quiz-container" class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+                <div class="bg-slate-900 p-4 flex justify-between items-center text-white">
+                    <span id="quiz-progress-text" class="text-xs font-bold uppercase tracking-widest text-slate-400">Match Day: Ronde 1/5</span>
+                    <div id="progress-bar" class="flex gap-1">
+                        <div class="h-1.5 w-6 rounded-full bg-blue-500"></div>
+                        <div class="h-1.5 w-6 rounded-full bg-slate-700"></div>
+                        <div class="h-1.5 w-6 rounded-full bg-slate-700"></div>
+                        <div class="h-1.5 w-6 rounded-full bg-slate-700"></div>
+                        <div class="h-1.5 w-6 rounded-full bg-slate-700"></div>
+                    </div>
+                </div>
+                
+                <div class="p-8 text-center">
+                    <div class="mb-8 min-h-[80px] flex items-center justify-center">
+                        <h2 id="question-text" class="text-2xl font-medium leading-relaxed">
+                            Vraag laden...
+                        </h2>
+                    </div>
+
+                    <div id="options-grid" class="grid gap-3">
+                        <!-- Buttons injected by JS -->
+                    </div>
+
+                    <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl flex items-center gap-3 animate-bounce">
+                        <!-- Feedback injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result screen (hidden by default) -->
+            <div id="result-screen" class="hidden bg-white rounded-3xl shadow-xl p-12 text-center border border-slate-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24 text-yellow-400 mx-auto mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <h2 class="text-3xl font-bold mb-2">Eindsignaal!</h2>
+                <p class="text-slate-500 mb-8">Je hebt de training voltooid.</p>
+                
+                <div class="bg-slate-50 rounded-2xl p-6 mb-8 inline-block min-w-[200px]">
+                    <span class="block text-sm text-slate-400 uppercase font-bold mb-1">Jouw Score</span>
+                    <span id="final-score" class="text-5xl font-black text-emerald-600">0 / 5</span>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-emerald-600 text-white rounded-2xl font-bold hover:bg-emerald-700 transition">
+                        Nog een wedstrijd spelen
+                    </button>
+                    <button onclick="showTab('home')" class="w-full py-4 bg-slate-100 text-slate-600 rounded-2xl font-bold hover:bg-slate-200 transition">
+                        Terug naar tactiekbord
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center text-slate-400 text-xs mt-8">
+        © 2024 Grammatica Cup - Gebaseerd op de Gids voor het Betrekkelijk Voornaamwoord
+    </footer>
+
+    <script>
+        const quizQuestions = [
+            {
+                sentence: "Het rugnummer <<...>> de wielrenner droeg, was nummer 13.",
+                options: ["die", "dat", "wat"],
+                correct: "dat",
+                explanation: "'Rugnummer' is een het-woord."
+            },
+            {
+                sentence: "De supporters <<...>> op de tribune stonden, juichten luid.",
+                options: ["die", "dat", "welke"],
+                correct: "die",
+                explanation: "'Supporters' is meervoud (de-woord)."
+            },
+            {
+                sentence: "Hij verbrak het wereldrecord, <<...>> een enorme prestatie was.",
+                options: ["die", "dat", "wat"],
+                correct: "wat",
+                explanation: "Er wordt verwezen naar de hele voorafgaande zin."
+            },
+            {
+                sentence: "<<...>> de finale wint, krijgt de grote beker.",
+                options: ["Wie", "Die", "Wat"],
+                correct: "Wie",
+                explanation: "Ingesloten antecedent: 'Degene die de finale wint'."
+            },
+            {
+                sentence: "Er is niets <<...>> de scheidsrechter nu nog kan doen.",
+                options: ["die", "dat", "wat"],
+                correct: "wat",
+                explanation: "Na een onbepaald woord als 'niets' gebruik je 'wat'."
+            }
+        ];
+
+        let quizIndex = 0;
+        let score = 0;
+        let isAnswering = false;
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-emerald-600');
+                btn.classList.add('hover:bg-emerald-500');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('bg-white', 'text-emerald-600');
+            activeBtn.classList.remove('hover:bg-emerald-500');
+
+            if(tabId === 'quiz') resetQuiz();
+        }
+
+        function renderQuestion() {
+            const q = quizQuestions[quizIndex];
+            const sentenceHtml = q.sentence.replace('<<...>>', '<span class="inline-block w-24 border-b-2 border-dashed border-emerald-500 mx-2 text-emerald-600 font-bold">?</span>');
+            document.getElementById('question-text').innerHTML = sentenceHtml;
+            document.getElementById('quiz-progress-text').innerText = `Match Day: Ronde ${quizIndex + 1}/5`;
+            
+            // Update progress bar
+            const bars = document.getElementById('progress-bar').children;
+            for(let i=0; i<bars.length; i++) {
+                if(i < quizIndex) bars[i].className = "h-1.5 w-6 rounded-full bg-emerald-500";
+                else if(i === quizIndex) bars[i].className = "h-1.5 w-6 rounded-full bg-blue-500";
+                else bars[i].className = "h-1.5 w-6 rounded-full bg-slate-700";
+            }
+
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn py-4 px-6 rounded-2xl font-bold text-lg transition-all transform active:scale-95 bg-slate-100 hover:bg-emerald-50 text-slate-700 border-2 border-transparent hover:border-emerald-300";
+                btn.innerText = opt;
+                btn.onclick = () => handleAnswer(opt, btn);
+                optionsGrid.appendChild(btn);
+            });
+
+            document.getElementById('feedback-box').classList.add('hidden');
+            isAnswering = false;
+        }
+
+        function handleAnswer(selected, btn) {
+            if(isAnswering) return;
+            isAnswering = true;
+
+            const q = quizQuestions[quizIndex];
+            const isCorrect = selected.toLowerCase() === q.correct.toLowerCase();
+            
+            if(isCorrect) score++;
+
+            // Highlight buttons
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(b => {
+                b.disabled = true;
+                if(b.innerText.toLowerCase() === q.correct.toLowerCase()) {
+                    b.className = "option-btn py-4 px-6 rounded-2xl font-bold text-lg bg-emerald-500 text-white border-2 border-emerald-500";
+                } else if(b === btn && !isCorrect) {
+                    b.className = "option-btn py-4 px-6 rounded-2xl font-bold text-lg bg-red-100 text-red-700 border-2 border-red-300";
+                } else {
+                    b.className = "option-btn py-4 px-6 rounded-2xl font-bold text-lg bg-slate-100 text-slate-300 border-2 border-transparent";
+                }
+            });
+
+            // Show feedback
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.className = `mt-6 p-4 rounded-xl flex items-center gap-3 animate-bounce ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`;
+            feedbackBox.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${isCorrect ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>' : '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>'}</svg>
+                <span class="font-bold">${isCorrect ? 'DOELPUNT! ' : 'MIS! '} <span class="font-normal">${q.explanation}</span></span>
+            `;
+            feedbackBox.classList.remove('hidden');
+
+            setTimeout(() => {
+                if(quizIndex < quizQuestions.length - 1) {
+                    quizIndex++;
+                    renderQuestion();
+                } else {
+                    showResults();
+                }
+            }, 2000);
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `${score} / ${quizQuestions.length}`;
+        }
+
+        function resetQuiz() {
+            quizIndex = 0;
+            score = 0;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            renderQuestion();
+        }
+
+        // Initialize
+        renderQuestion();
+
+    </script>
+</body>
+</html>
